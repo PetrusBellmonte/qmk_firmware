@@ -16,6 +16,7 @@
 
 #include QMK_KEYBOARD_H
 #include "keychron_common.h"
+#include "legacy_keynames.h"
 
 enum layers {
     MAC_BASE,
