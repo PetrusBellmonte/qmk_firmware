@@ -18,6 +18,7 @@
 #include "eeconfig_kb.h"
 #include "raw_hid.h"
 #include "eeconfig.h"
+#include "eeprom.h"
 #include "matrix.h"
 #include "quantum.h"
 #include "keychron_raw_hid.h"
@@ -25,7 +26,7 @@
 static uint8_t lang;
 
 static bool language_get(uint8_t *data) {
-     eeprom_read_block(&lang, (uint8_t *)(EECONFIG_BASE_LANGUAGE), sizeof(lang));
+    eeprom_read_block(&lang, (uint8_t *)(EECONFIG_BASE_LANGUAGE), sizeof(lang));
     data[1] = lang;
 
     return true;

@@ -38,6 +38,7 @@
 #    endif
 #    include "bat_level_animation.h"
 #    include "eeprom.h"
+#    include "nvm_eeprom_eeconfig_internal.h" // expose EECONFIG_RGB_MATRIX
 #endif
 
 #define HOST_INDEX_MASK 0x0F

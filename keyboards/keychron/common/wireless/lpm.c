@@ -238,21 +238,6 @@ static inline void lpm_wakeup(void) {
     debounce_free();
     matrix_init();
 
-#ifdef ENABLE_RGB_MATRIX_PIXEL_RAIN
-    extern void PIXEL_RAIN_init(void);
-    PIXEL_RAIN_init();
-#endif
-
-#ifdef ENABLE_RGB_MATRIX_PIXEL_FLOW
-    extern void PIXEL_FLOW_init(void);
-    PIXEL_FLOW_init();
-#endif
-
-#ifdef ENABLE_RGB_MATRIX_PIXEL_FRACTAL
-    extern void PIXEL_FRACTAL_init(void);
-    PIXEL_FRACTAL_init();
-#endif
-
 #if defined(DIP_SWITCH_PINS)
     dip_switch_read(true);
 #endif

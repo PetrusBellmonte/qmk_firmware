@@ -126,12 +126,12 @@ bool process_record_keychron_common(uint16_t keycode, keyrecord_t *record) {
         case KC_FILE:
         case KC_SNAP:
         case KC_CTANA:
-#ifdef WIN_LOCK_SCREEN_ENABLE
+    #ifdef WIN_LOCK_SCREEN_ENABLE
         case KC_WLCK:
-#endif
-#ifdef MAC_LOCK_SCREEN_ENABLE
+    #endif
+    #ifdef MAC_LOCK_SCREEN_ENABLE
         case KC_MLCK:
-#endif
+    #endif
             if (record->event.pressed) {
                 for (uint8_t i = 0; i < key_comb_list[keycode - KC_TASK].len; i++) {
                     register_code(key_comb_list[keycode - KC_TASK].keycode[i]);
@@ -142,14 +142,14 @@ bool process_record_keychron_common(uint16_t keycode, keyrecord_t *record) {
                 }
             }
             return false; // Skip all further processing of this key
-#ifdef LED_MATRIX_ENABLE
+    #ifdef LED_MATRIX_ENABLE
         case BL_SPI:
             led_matrix_increase_speed();
             break;
         case BL_SPD:
             led_matrix_decrease_speed();
             break;
-#endif
+    #endif
         default:
             return true; // Process all other keycodes normally
     }
