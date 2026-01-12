@@ -1,36 +1,18 @@
-# Quantum Mechanical Keyboard Firmware
+# QMK Firmware with Keychron adaptitions
 
-[![Current Version](https://img.shields.io/github/tag/qmk/qmk_firmware.svg)](https://github.com/qmk/qmk_firmware/tags)
-[![Discord](https://img.shields.io/discord/440868230475677696.svg)](https://discord.gg/qmk)
-[![Docs Status](https://img.shields.io/badge/docs-ready-orange.svg)](https://docs.qmk.fm)
-[![GitHub contributors](https://img.shields.io/github/contributors/qmk/qmk_firmware.svg)](https://github.com/qmk/qmk_firmware/pulse/monthly)
-[![GitHub forks](https://img.shields.io/github/forks/qmk/qmk_firmware.svg?style=social&label=Fork)](https://github.com/qmk/qmk_firmware/)
-
-This is a keyboard firmware based on the [tmk\_keyboard firmware](https://github.com/tmk/tmk_keyboard) with some useful features for Atmel AVR and ARM controllers, and more specifically, the [OLKB product line](https://olkb.com), the [ErgoDox EZ](https://ergodox-ez.com) keyboard, and the Clueboard product line.
-
-## Documentation
-
-* [See the official documentation on docs.qmk.fm](https://docs.qmk.fm)
-
-The docs are powered by [VitePress](https://vitepress.dev/). They are also viewable offline; see [Previewing the Documentation](https://docs.qmk.fm/#/contributing?id=previewing-the-documentation) for more details.
-
-You can request changes by making a fork and opening a [pull request](https://github.com/qmk/qmk_firmware/pulls).
+This is a (current at the end of 2025) fork of [QMK](https://github.com/qmk/qmk_firmware) merged with the `wireless_playground` of  [Keychron QMK](https://github.com/Keychron/qmk_firmware/tree/wireless_playground).
+This enables usage of modeln QMK features not available at the time Keychron forked of.
 
 ## Supported Keyboards
+The branch works on the Keychron K3 Max (rgb & iso-layout), but should probably work with little adaptation on any Keyboard
 
-* [Planck](/keyboards/planck/)
-* [Preonic](/keyboards/preonic/)
-* [ErgoDox EZ](/keyboards/ergodox_ez/)
-* [Clueboard](/keyboards/clueboard/)
-* [Cluepad](/keyboards/clueboard/17/)
-* [Atreus](/keyboards/atreus/)
+## Changes
+- The A9 pin used for the Bluetooth switch is always 0 due to VBUS shenanigans? The commit 86a3ed9baf621c19b72fdcd7429a88c9f3237a1f in Keychrons own chibios-repo fixes this but is years behind the current version. This just sets my fork of the uptodate OS with the fix.
+- Copy the snled27351-spi driver from Keychron
+- Copy the rgb-matrix-shutdown systems & timers for sooner timeout in wireless modes
+- Adapting the keychron module to the newer qmk version
 
-The project also includes community support for [lots of other keyboards](/keyboards/).
 
-## Maintainers
-
-QMK is developed and maintained by Jack Humbert of OLKB with contributions from the community, and of course, [Hasu](https://github.com/tmk). The OLKB product firmwares are maintained by [Jack Humbert](https://github.com/jackhumbert), the Ergodox EZ by [ZSA Technology Labs](https://github.com/zsa), the Clueboard by [Zach White](https://github.com/skullydazed), and the Atreus by [Phil Hagelberg](https://github.com/technomancy).
-
-## Official Website
-
-[qmk.fm](https://qmk.fm) is the official website of QMK, where you can find links to this page, the documentation, and the keyboards supported by QMK.
+## Contribution
+I will consider any pull request that aims at updating this project to new QMK or Keychron/wireless_playground versions or other matching Keyboards.
+However, this project is not activly maintained or updated otherwise, unless I want or need it personally ;)
